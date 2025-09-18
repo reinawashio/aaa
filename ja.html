@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>リアルタイム計算サイト</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body { font-family: sans-serif; padding: 20px; background: #f0f0f0; text-align: center; }
+  h1 { color: #333; font-size: 24px; margin-bottom: 20px; }
+  input { padding: 12px; width: 80%; max-width: 200px; font-size: 18px; margin-top: 10px; border-radius: 5px; border: 1px solid #ccc; }
+  p { margin-top: 20px; font-size: 20px; color: #555; word-break: break-word; }
+  .container { background: #fff; padding: 20px; border-radius: 10px; display: inline-block; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 90%; }
+  @media (max-width: 400px) {
+    h1 { font-size: 20px; }
+    input { font-size: 16px; padding: 10px; }
+    p { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>計算: ◻︎ × 3.14 + 3 + 4</h1>
+  <input type="number" id="inputNumber" placeholder="数字を入力">
+  <p id="result">結果: </p>
+</div>
+
+<script>
+const input = document.getElementById("inputNumber");
+const result = document.getElementById("result");
+
+input.addEventListener("input", () => {
+    const num = parseFloat(input.value);
+
+    if (isNaN(num)) {
+        result.innerText = "結果: 数字を入力してください";
+        return;
+    }
+
+    const calculation = num * 3.14 + 3 + 4;
+    result.innerText = `結果: ${calculation}`;
+});
+</script>
+
+</body>
+</html>
